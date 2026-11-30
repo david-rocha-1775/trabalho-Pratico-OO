@@ -1,6 +1,5 @@
 package controlegastos.modelo;
 
-import controlegastos.contratos.Exibivel;
 import controlegastos.excecoes.ControleGastosException;
 import controlegastos.servico.GeradorIdentificador;
 import java.math.BigDecimal;
