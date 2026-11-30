@@ -98,9 +98,7 @@ classDiagram
             RECEITA
             DESPESA
         }
-    }
 
-    namespace contratos {
         class Exibivel {
             <<interface>>
             +String exibir()
@@ -170,12 +168,58 @@ classDiagram
             -ValidadorTransacao()
             +void validar(Transacao transacao)$
         }
+
+        class GeradorExtrato {
+            -GeradorExtrato()
+            +String gerar(Conta conta)$
+        }
+
+        class FormatadorMonetario {
+            -Locale LOCALE_BRASIL$
+            -FormatadorMonetario()
+            +String formatar(BigDecimal valor)$
+            +String formatarComSinal(BigDecimal valor)$
+        }
     }
 
     namespace app {
         class Main {
             -Main()
             +void main(String[] args)$
+            -Titular solicitarTitular(Scanner entrada)$
+        }
+
+        class MenuConsole {
+            -DateTimeFormatter FORMATO_DATA$
+            -Scanner entrada
+            -Conta conta
+            +MenuConsole(Scanner entrada, Conta conta)
+            +void executar()
+            -void exibirOpcoes()
+            -void registrarTransacao() throws ControleGastosException
+            -void atualizarTransacao() throws ControleGastosException
+            -void removerTransacao() throws ControleGastosException
+            -void mostrarSaldo()
+            -void mostrarExtrato()
+            -Transacao lerTransacao(TipoCategoria tipo)
+            -TipoCategoria selecionarTipo()
+            -Categoria selecionarCategoria(TipoCategoria tipo)
+            -BigDecimal lerValor(String prompt)
+            -LocalDate lerData(String prompt)
+            -int lerInteiro(String prompt)
+            -long lerLong(String prompt)
+            -String lerLinha(String prompt)
+            -void executarComTratamento(Operacao operacao)
+        }
+
+        class Operacao {
+            <<interface nested>>
+            +void executar() throws ControleGastosException
+        }
+
+        class EntradaEncerradaException {
+            <<exception nested>>
+            -long serialVersionUID
         }
     }
 
@@ -198,6 +242,13 @@ classDiagram
     Conta ..> ControleGastosException : lança
     Conta ..> SaldoInsuficienteException : verifica
     Main ..> Conta : instancia/coordena
+    Main ..> MenuConsole : inicia
+    MenuConsole ..> Conta : opera sobre
+    MenuConsole ..> GeradorExtrato : exibe
+    GeradorExtrato ..> FormatadorMonetario : formata valores
+    MenuConsole ..> FormatadorMonetario : exibe saldo
+    MenuConsole ..> ControleGastosException : trata
+    MenuConsole ..> Operacao : recebe ações
 ```
 
 ## Legenda
