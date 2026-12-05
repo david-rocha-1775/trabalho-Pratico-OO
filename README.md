@@ -25,7 +25,12 @@ O projeto usa somente a biblioteca padrão do Java 17 ou superior.
 
 O diagrama completo está em [`docs/diagrama-classes.md`](docs/diagrama-classes.md).
 
-Ao iniciar, informe o nome do titular. O menu permite registrar, atualizar e
-remover transações, consultar o saldo e exibir o extrato. Valores podem ser
-informados com vírgula ou ponto decimal (por exemplo, `125,50`); datas devem
-usar o formato `dd/MM/aaaa`.
+Ao iniciar, o programa executa a demonstração do enunciado, incluindo as
+exceções E1 a E7 e a conferência do saldo de R$ 2.499,60. Em seguida, o menu
+interativo continua usando a mesma conta demonstrada. Ele permite registrar,
+atualizar e remover transações, consultar o saldo, exibir o extrato e criar uma
+nova conta pela opção 6. A nova conta começa com saldo zero e passa a ser a
+conta ativa; os dados da conta anterior deixam de ficar acessíveis nesta sessão.
+Durante a demonstração, pressione Enter para avançar cada passo.
+Valores podem ser informados com vírgula ou ponto decimal (por exemplo,
+`125,50`); datas devem usar o formato `dd/MM/aaaa`.

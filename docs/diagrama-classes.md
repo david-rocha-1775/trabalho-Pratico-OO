@@ -181,7 +181,24 @@ classDiagram
         class Main {
             -Main()
             +void main(String[] args)$
-            -Titular solicitarTitular(Scanner entrada)$
+        }
+
+        class Demonstracao {
+            -BigDecimal SALDO_FINAL_ESPERADO$
+            -Demonstracao()
+            +Conta executar(Scanner entrada)$
+            -void pausar(Scanner entrada, String proximaAcao)$
+            -void mostrarSaldo(Conta conta)$
+            -void registrar(Conta conta, Transacao transacao)$
+            -void executarComSucesso(String operacao, DemoOperacao acao)$
+            -void executarExcecoes(Scanner entrada, Conta conta)$
+            -void esperarExcecao(Scanner entrada, Conta conta, String caso, Class excecaoEsperada, DemoOperacao operacao)$
+            -void conferirSaldoFinal(Conta conta)$
+        }
+
+        class DemoOperacao["Demonstracao.Operacao"] {
+            <<interface nested>>
+            +void executar() throws ControleGastosException
         }
 
         class MenuConsole {
@@ -196,6 +213,7 @@ classDiagram
             -void removerTransacao() throws ControleGastosException
             -void mostrarSaldo()
             -void mostrarExtrato()
+            -void usarNovaConta()
             -Transacao lerTransacao(TipoCategoria tipo)
             -TipoCategoria selecionarTipo()
             -Categoria selecionarCategoria(TipoCategoria tipo)
@@ -204,16 +222,16 @@ classDiagram
             -int lerInteiro(String prompt)
             -long lerLong(String prompt)
             -String lerLinha(String prompt)
-            -void executarComTratamento(Operacao operacao)
+            -void executarComTratamento(MenuOperacao operacao)
         }
 
-        class Operacao {
+        class MenuOperacao["MenuConsole.Operacao"] {
             <<interface nested>>
             +void executar() throws ControleGastosException
         }
 
         class EntradaEncerradaException {
-            <<exception nested>>
+            <<exception>>
             -long serialVersionUID
         }
     }
@@ -236,14 +254,22 @@ classDiagram
     Transacao ..> GeradorIdentificador : gera ID
     Conta ..> ControleGastosException : lança
     Conta ..> SaldoInsuficienteException : verifica
-    Main ..> Conta : instancia/coordena
-    Main ..> MenuConsole : inicia
+    Main ..> Conta : recebe da demonstração
+    Main ..> Demonstracao : executa
+    Demonstracao ..> Conta : prepara e valida
+    Demonstracao ..> GeradorExtrato : exibe
+    Demonstracao ..> ControleGastosException : captura E1-E7
+    Demonstracao ..> EntradaEncerradaException : interrompe se entrada acabar
+    Main ..> EntradaEncerradaException : trata
+    Main ..> MenuConsole : inicia após demonstração
     MenuConsole ..> Conta : opera sobre
+    MenuConsole ..> Titular : cria conta nova
     MenuConsole ..> GeradorExtrato : exibe
     GeradorExtrato ..> FormatadorMonetario : formata valores
     MenuConsole ..> FormatadorMonetario : exibe saldo
     MenuConsole ..> ControleGastosException : trata
-    MenuConsole ..> Operacao : recebe ações
+    Demonstracao ..> DemoOperacao : executa casos
+    MenuConsole ..> MenuOperacao : recebe ações
 ```
 
 ## Legenda

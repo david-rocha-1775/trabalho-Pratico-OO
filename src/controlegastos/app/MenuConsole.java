@@ -5,6 +5,7 @@ import controlegastos.modelo.Categoria;
 import controlegastos.modelo.Conta;
 import controlegastos.modelo.Despesa;
 import controlegastos.modelo.Receita;
+import controlegastos.modelo.Titular;
 import controlegastos.modelo.TipoCategoria;
 import controlegastos.modelo.Transacao;
 import controlegastos.servico.FormatadorMonetario;
@@ -21,7 +22,7 @@ public final class MenuConsole {
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private final Scanner entrada;
-    private final Conta conta;
+    private Conta conta;
 
     public MenuConsole(Scanner entrada, Conta conta) {
         this.entrada = entrada;
@@ -53,6 +54,9 @@ public final class MenuConsole {
                     case 5:
                         mostrarExtrato();
                         break;
+                    case 6:
+                        usarNovaConta();
+                        break;
                     default:
                         System.out.println("Opção inexistente. Escolha uma opção do menu.");
                 }
@@ -71,6 +75,7 @@ public final class MenuConsole {
         System.out.println("3. Remover transação");
         System.out.println("4. Consultar saldo");
         System.out.println("5. Exibir extrato");
+        System.out.println("6. Usar nova conta");
         System.out.println("0. Sair");
     }
 
@@ -109,6 +114,20 @@ public final class MenuConsole {
 
     private void mostrarExtrato() {
         System.out.print(GeradorExtrato.gerar(conta));
+    }
+
+    private void usarNovaConta() {
+        while (true) {
+            String nome = lerLinha("Nome do titular da nova conta: ");
+            try {
+                conta = new Conta(new Titular(nome));
+                System.out.println("Nova conta criada para " + conta.getTitular().getNome()
+                        + ". O saldo inicial é " + FormatadorMonetario.formatar(conta.getSaldo()) + ".");
+                return;
+            } catch (IllegalArgumentException exception) {
+                System.out.println(exception.getMessage());
+            }
+        }
     }
 
     private Transacao lerTransacao(TipoCategoria tipo) {
@@ -223,7 +242,4 @@ public final class MenuConsole {
         void executar() throws ControleGastosException;
     }
 
-    private static final class EntradaEncerradaException extends RuntimeException {
-        private static final long serialVersionUID = 1L;
-    }
 }
