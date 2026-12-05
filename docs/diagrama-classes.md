@@ -192,7 +192,7 @@ classDiagram
             -void registrar(Conta conta, Transacao transacao)$
             -void executarComSucesso(String operacao, DemoOperacao acao)$
             -void executarExcecoes(Scanner entrada, Conta conta)$
-            -void esperarExcecao(Scanner entrada, Conta conta, String caso, Class excecaoEsperada, DemoOperacao operacao)$
+            -void esperarExcecao(Scanner entrada, Conta conta, String caso, String descricao, Class excecaoEsperada, DemoOperacao operacao)$
             -void conferirSaldoFinal(Conta conta)$
         }
 
