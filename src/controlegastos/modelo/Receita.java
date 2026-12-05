@@ -17,6 +17,7 @@ public final class Receita extends Transacao {
     @Override
     public TipoCategoria getTipo() { return TipoCategoria.RECEITA; }
 
+    // Polimorfismo por sobrescrita: receita soma seu valor ao saldo.
     @Override
     public BigDecimal efeitoNoSaldo() { return getValor(); }
 
