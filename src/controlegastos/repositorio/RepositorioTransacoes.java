@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 
+// Polimorfismo paramétrico: T permite reutilizar o repositório para diferentes subclasses de Transacao.
 public final class RepositorioTransacoes<T extends Transacao> implements Repositorio<T> {
     private final LinkedHashMap<Long, T> itens = new LinkedHashMap<>();
 
