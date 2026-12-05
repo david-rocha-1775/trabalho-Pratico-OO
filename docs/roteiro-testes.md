@@ -4,7 +4,7 @@
 |---|---|---|
 | D1 | Iniciar o programa e pressionar Enter em cada pausa | Demonstração executa cada etapa somente após a confirmação e exibe o primeiro extrato |
 | D2 | Atualização e remoção demonstrativas | Transação 3 passa a R$ 700,00; transação 4 é removida; extrato mostra saldo final esperado |
-| D3 | Executar E1 a E7 | Cada exceção prevista é capturada e saldo/lista permanecem inalterados |
+| D3 | Avançar pelos passos E1 a E7 | Cada pausa descreve a ação e a exceção esperada; a captura mostra sua mensagem e saldo/lista permanecem inalterados |
 | D4 | Conferir saldo e continuar no menu | Saldo confirmado em R$ 2.499,60; menu interativo continua na mesma conta |
 | M3 | Selecionar “Usar nova conta” e informar um titular | Nova conta torna-se ativa, inicia com saldo zero e extrato vazio |
 | V1 | Inserir receita válida | Receita registrada e saldo atualizado |
