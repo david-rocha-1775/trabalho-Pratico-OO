@@ -5,7 +5,7 @@ import controlegastos.servico.GeradorIdentificador;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public abstract class Transacao implements Exibivel {
+public abstract class Transacao {
     private final long id;
     private final String nome;
     private final String descricao;
@@ -13,6 +13,7 @@ public abstract class Transacao implements Exibivel {
     private final LocalDate data;
     private final Categoria categoria;
 
+    // Polimorfismo por sobrecarga: construtores com parâmetros diferentes; um gera o ID e o outro recebe um ID existente.
     protected Transacao(String nome, String descricao, BigDecimal valor,
                         LocalDate data, Categoria categoria) {
         this(GeradorIdentificador.proximo(), nome, descricao, valor, data, categoria);
@@ -42,11 +43,6 @@ public abstract class Transacao implements Exibivel {
     public BigDecimal getValor() { return valor; }
     public LocalDate getData() { return data; }
     public Categoria getCategoria() { return categoria; }
-    public Transacao comIdentificador(long novoId) { return comId(novoId); }
+    Transacao comIdentificador(long novoId) { return comId(novoId); }
 
-    @Override
-    public String exibir() {
-        return String.format("%d %s %s %s %s", id, getTipo(), nome,
-                categoria == null ? "-" : categoria.getDescricao(), valor);
-    }
 }
