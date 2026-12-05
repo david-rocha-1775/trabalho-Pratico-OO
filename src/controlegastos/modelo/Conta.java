@@ -2,19 +2,22 @@ package controlegastos.modelo;
 
 import controlegastos.excecoes.ControleGastosException;
 import controlegastos.excecoes.SaldoInsuficienteException;
+import controlegastos.repositorio.Repositorio;
 import controlegastos.repositorio.RepositorioTransacoes;
 import java.math.BigDecimal;
 import java.util.List;
 
 public final class Conta {
     private final Titular titular;
-    private final RepositorioTransacoes<Transacao> transacoes = new RepositorioTransacoes<>();
+    // Polimorfismo por coerção: a implementação é convertida implicitamente para o contrato Repositorio.
+    private final Repositorio<Transacao> transacoes = new RepositorioTransacoes<>();
     private BigDecimal saldo = BigDecimal.ZERO;
 
     public Conta(Titular titular) { this.titular = titular; }
 
     public void inserir(Transacao transacao) throws ControleGastosException {
         transacao.validar();
+        // Polimorfismo por inclusão: a chamada usa a sobrescrita conforme a subclasse de Transacao recebida.
         BigDecimal novoSaldo = saldo.add(transacao.efeitoNoSaldo());
         verificarSaldo(novoSaldo);
         transacoes.adicionar(transacao);
