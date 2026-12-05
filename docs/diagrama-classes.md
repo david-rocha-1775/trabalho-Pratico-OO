@@ -11,7 +11,7 @@ classDiagram
     namespace modelo {
         class Conta {
             -Titular titular
-            -RepositorioTransacoes~Transacao~ transacoes
+            -Repositorio~Transacao~ transacoes
             -BigDecimal saldo
             +Conta(Titular titular)
             +void inserir(Transacao transacao) throws ControleGastosException
@@ -50,8 +50,7 @@ classDiagram
             +BigDecimal getValor()
             +LocalDate getData()
             +Categoria getCategoria()
-            +Transacao comIdentificador(long novoId)
-            +String exibir()
+            ~Transacao comIdentificador(long novoId)
         }
 
         class Receita {
@@ -99,10 +98,6 @@ classDiagram
             DESPESA
         }
 
-        class Exibivel {
-            <<interface>>
-            +String exibir()
-        }
     }
 
     namespace repositorio {
@@ -225,7 +220,6 @@ classDiagram
 
     Transacao <|-- Receita
     Transacao <|-- Despesa
-    Exibivel <|.. Transacao
     Repositorio~T~ <|.. RepositorioTransacoes~T~
     ControleGastosException <|-- ValorInvalidoException
     ControleGastosException <|-- NomeInvalidoOuNuloException
@@ -234,7 +228,8 @@ classDiagram
 
     Conta "1" *-- "1" Titular : pertence a
     Conta "1" *-- "0..*" Transacao : armazena
-    Conta "1" *-- "1" RepositorioTransacoes : utiliza
+    Conta "1" --> "1" Repositorio~Transacao~ : utiliza
+    Conta ..> RepositorioTransacoes : instancia
     Transacao "0..*" --> "1" Categoria : classificada por
     Categoria "0..*" --> "1" TipoCategoria : possui tipo
     Transacao ..> ValidadorTransacao : valida por
@@ -256,6 +251,7 @@ classDiagram
 - `+` indica membro `public`.
 - `-` indica membro `private`.
 - `#` indica membro `protected`.
+- `~` indica acesso de pacote (*package-private*).
 - `$` indica membro `static`.
 - `*` indica método abstrato.
 - `*--` representa composição.
@@ -269,7 +265,8 @@ classDiagram
   `Transacao`, contendo objetos `Receita` e `Despesa`.
 - **Paramétrico:** `Repositorio<T>` e
   `RepositorioTransacoes<T extends Transacao>`.
-- **Interface:** `Transacao` realiza `Exibivel` e
+- **Interface:** `Conta` usa a referência `Repositorio<Transacao>`, cuja
+  implementação atual é `RepositorioTransacoes<Transacao>`.
   `RepositorioTransacoes` realiza `Repositorio<T>`.
 - **Escopo estático:** `GeradorIdentificador.proximo()` e
   `ValidadorTransacao.validar(...)`.
