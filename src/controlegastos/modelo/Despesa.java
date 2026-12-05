@@ -17,6 +17,7 @@ public final class Despesa extends Transacao {
     @Override
     public TipoCategoria getTipo() { return TipoCategoria.DESPESA; }
 
+    // Polimorfismo por sobrescrita: despesa subtrai seu valor do saldo.
     @Override
     public BigDecimal efeitoNoSaldo() { return getValor().negate(); }
 
