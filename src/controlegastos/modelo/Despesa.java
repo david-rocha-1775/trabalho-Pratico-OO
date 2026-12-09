@@ -21,6 +21,7 @@ public final class Despesa extends Transacao {
     @Override
     public BigDecimal efeitoNoSaldo() { return getValor().negate(); }
 
+    // Cria uma cópia da despesa com o id informado, preservando os demais dados.
     @Override
     protected Transacao comId(long id) {
         return new Despesa(id, getNome(), getDescricao(), getValor(), getData(), getCategoria());

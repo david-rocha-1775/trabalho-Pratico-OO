@@ -15,6 +15,7 @@ public final class Conta {
 
     public Conta(Titular titular) { this.titular = titular; }
 
+    // Valida a transação, calcula o saldo resultante e só persiste se o saldo continuar válido.
     public void inserir(Transacao transacao) throws ControleGastosException {
         transacao.validar();
         // Polimorfismo por inclusão: a chamada usa a sobrescrita conforme a subclasse de Transacao recebida.
@@ -24,6 +25,7 @@ public final class Conta {
         saldo = novoSaldo;
     }
 
+    // Substitui a transação de um id existente, recalculando o saldo como se a antiga fosse desfeita e a nova aplicada.
     public void atualizar(long id, Transacao nova) throws ControleGastosException {
         nova.validar();
         Transacao antiga = localizar(id);
@@ -33,6 +35,7 @@ public final class Conta {
         saldo = novoSaldo;
     }
 
+    // Remove a transação de um id existente, desfazendo seu efeito no saldo.
     public void remover(long id) throws ControleGastosException {
         Transacao antiga = localizar(id);
         BigDecimal novoSaldo = saldo.subtract(antiga.efeitoNoSaldo());
@@ -41,11 +44,13 @@ public final class Conta {
         saldo = novoSaldo;
     }
 
+    // Busca a transação pelo id ou lança ControleGastosException se ela não existir no repositório.
     private Transacao localizar(long id) throws ControleGastosException {
         return transacoes.buscar(id).orElseThrow(
                 () -> new ControleGastosException("Transação não encontrada: " + id));
     }
 
+    // Impede que inserir/atualizar/remover deixem o saldo negativo.
     private void verificarSaldo(BigDecimal novoSaldo) throws SaldoInsuficienteException {
         if (novoSaldo.signum() < 0) {
             throw new SaldoInsuficienteException(
@@ -53,7 +58,7 @@ public final class Conta {
         }
     }
 
-    public Titular getTitular() { return titular; }
+    public Titular getTitular() {return titular; }
     public BigDecimal getSaldo() { return saldo; }
     public List<Transacao> listarTransacoes() { return transacoes.listar(); }
 }

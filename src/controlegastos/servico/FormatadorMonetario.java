@@ -9,10 +9,12 @@ public final class FormatadorMonetario {
 
     private FormatadorMonetario() {}
 
+    // Formata o valor em reais conforme o padrão monetário brasileiro.
     public static String formatar(BigDecimal valor) {
         return NumberFormat.getCurrencyInstance(LOCALE_BRASIL).format(valor);
     }
 
+    // Formata o valor com sinal explícito de + ou - conforme ele seja positivo ou negativo.
     public static String formatarComSinal(BigDecimal valor) {
         if (valor.signum() > 0) {
             return "+ " + formatar(valor);

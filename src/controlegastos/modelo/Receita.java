@@ -21,6 +21,7 @@ public final class Receita extends Transacao {
     @Override
     public BigDecimal efeitoNoSaldo() { return getValor(); }
 
+    // Cria uma cópia da receita com o id informado, preservando os demais dados.
     @Override
     protected Transacao comId(long id) {
         return new Receita(id, getNome(), getDescricao(), getValor(), getData(), getCategoria());

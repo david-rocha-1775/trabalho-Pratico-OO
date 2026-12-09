@@ -33,6 +33,7 @@ public abstract class Transacao {
     public abstract BigDecimal efeitoNoSaldo();
     protected abstract Transacao comId(long id);
 
+    // Delega a validação da transação para o ValidadorTransacao.
     public final void validar() throws ControleGastosException {
         controlegastos.servico.ValidadorTransacao.validar(this);
     }

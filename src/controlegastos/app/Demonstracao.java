@@ -23,6 +23,7 @@ public final class Demonstracao {
 
     private Demonstracao() {}
 
+    // Executa o roteiro fixo da demonstração obrigatória: insere, atualiza e remove transações, testando saldo e exceções.
     public static Conta executar(Scanner entrada) {
         Conta conta = new Conta(new Titular("Maria Souza"));
         System.out.println("=== DEMONSTRAÇÃO OBRIGATÓRIA ===");
@@ -82,6 +83,7 @@ public final class Demonstracao {
         return conta;
     }
 
+    // Pausa o roteiro aguardando o usuário pressionar Enter antes do próximo passo.
     private static void pausar(Scanner entrada, String proximaAcao) {
         System.out.println();
         System.out.println(proximaAcao);
@@ -92,15 +94,18 @@ public final class Demonstracao {
         entrada.nextLine();
     }
 
+    // Imprime o saldo atual formatado.
     private static void mostrarSaldo(Conta conta) {
         System.out.println("Saldo após a operação: " + FormatadorMonetario.formatar(conta.getSaldo()));
     }
 
+    // Insere a transação na conta e confirma o registro no console.
     private static void registrar(Conta conta, Transacao transacao) {
         executarComSucesso("registrar uma transação", () -> conta.inserir(transacao));
         System.out.println("Transação " + transacao.getId() + " registrada.");
     }
 
+    // Executa uma operação que deveria ter sucesso; converte falha inesperada em erro fatal da demonstração.
     private static void executarComSucesso(String operacao, Operacao acao) {
         try {
             acao.executar();
@@ -109,6 +114,7 @@ public final class Demonstracao {
         }
     }
 
+    // Executa os sete casos (E1 a E7) que devem lançar cada tipo de exceção de domínio.
     private static void executarExcecoes(Scanner entrada, Conta conta) {
         System.out.println("=== SITUAÇÕES DE EXCEÇÃO (E1 a E7) ===");
 
@@ -159,6 +165,7 @@ public final class Demonstracao {
                         LocalDate.of(2026, 10, 2), Categoria.LUZ)));
     }
 
+    // Executa uma operação esperando que ela lance a exceção indicada, confirmando que a conta ficou inalterada.
     private static void esperarExcecao(
             Scanner entrada,
             Conta conta,
@@ -194,6 +201,7 @@ public final class Demonstracao {
                 caso + " não lançou a exceção esperada: " + excecaoEsperada.getSimpleName() + ".");
     }
 
+    // Compara o saldo final obtido com o valor esperado da demonstração.
     private static void conferirSaldoFinal(Conta conta) {
         System.out.println("=== CONFERÊNCIA DO SALDO FINAL ===");
         System.out.println("Esperado: " + FormatadorMonetario.formatar(SALDO_FINAL_ESPERADO));

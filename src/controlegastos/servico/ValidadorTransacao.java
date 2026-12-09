@@ -9,6 +9,7 @@ import controlegastos.modelo.Transacao;
 public final class ValidadorTransacao {
     private ValidadorTransacao() {}
 
+    // Valida nome/descrição, categoria e valor da transação, lançando a exceção específica de cada falha.
     public static void validar(Transacao transacao) throws ControleGastosException {
         if (transacao.getNome() == null || transacao.getNome().isBlank()
                 || transacao.getDescricao() == null || transacao.getDescricao().isBlank()) {

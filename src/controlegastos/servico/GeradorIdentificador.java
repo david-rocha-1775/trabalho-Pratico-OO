@@ -5,5 +5,6 @@ public final class GeradorIdentificador {
 
     private GeradorIdentificador() {}
 
+    // Gera o próximo identificador sequencial de forma thread-safe.
     public static synchronized long proximo() { return proximoId++; }
 }

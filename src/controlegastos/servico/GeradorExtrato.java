@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 public final class GeradorExtrato {
     private GeradorExtrato() {}
 
+    // Monta o extrato textual da conta com todas as transações e o saldo acumulado em cada linha.
     public static String gerar(Conta conta) {
         StringBuilder extrato = new StringBuilder();
         extrato.append("=".repeat(118)).append(System.lineSeparator());

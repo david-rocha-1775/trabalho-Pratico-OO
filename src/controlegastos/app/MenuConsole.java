@@ -29,6 +29,7 @@ public final class MenuConsole {
         this.conta = conta;
     }
 
+    // Laço principal do menu: lê a opção escolhida e despacha para a operação correspondente até o usuário sair.
     public void executar() {
         try {
             boolean executando = true;
@@ -67,6 +68,7 @@ public final class MenuConsole {
         }
     }
 
+    // Imprime as opções do menu.
     private void exibirOpcoes() {
         System.out.println();
         System.out.println("=== CONTROLE DE GASTOS ===");
@@ -79,12 +81,14 @@ public final class MenuConsole {
         System.out.println("0. Sair");
     }
 
+    // Lê os dados de uma nova transação e a insere na conta.
     private void registrarTransacao() throws ControleGastosException {
         Transacao transacao = lerTransacao(selecionarTipo());
         conta.inserir(transacao);
         System.out.println("Transação registrada com ID " + transacao.getId() + ".");
     }
 
+    // Lê um ID existente e novos dados, e atualiza a transação correspondente.
     private void atualizarTransacao() throws ControleGastosException {
         long id = lerLong("ID da transação a atualizar: ");
         Transacao existente = conta.listarTransacoes().stream()
@@ -102,20 +106,24 @@ public final class MenuConsole {
         System.out.println("Transação " + id + " atualizada.");
     }
 
+    // Lê um ID e remove a transação correspondente.
     private void removerTransacao() throws ControleGastosException {
         long id = lerLong("ID da transação a remover: ");
         conta.remover(id);
         System.out.println("Transação " + id + " removida.");
     }
 
+    // Imprime o saldo atual.
     private void mostrarSaldo() {
         System.out.println("Saldo atual: " + FormatadorMonetario.formatar(conta.getSaldo()));
     }
 
+    // Imprime o extrato da conta.
     private void mostrarExtrato() {
         System.out.print(GeradorExtrato.gerar(conta));
     }
 
+    // Cria e passa a usar uma nova conta, com titular informado pelo usuário.
     private void usarNovaConta() {
         while (true) {
             String nome = lerLinha("Nome do titular da nova conta: ");
@@ -130,6 +138,7 @@ public final class MenuConsole {
         }
     }
 
+    // Lê do console os dados comuns a uma transação e cria uma Receita ou Despesa conforme o tipo.
     private Transacao lerTransacao(TipoCategoria tipo) {
         String nome = lerLinha("Nome da pessoa/estabelecimento: ");
         String descricao = lerLinha("Descrição: ");
@@ -143,6 +152,7 @@ public final class MenuConsole {
         return new Despesa(nome, descricao, valor, data, categoria);
     }
 
+    // Lê do console a escolha entre Receita e Despesa.
     private TipoCategoria selecionarTipo() {
         while (true) {
             System.out.println("Tipo: 1. Receita  2. Despesa");
@@ -157,6 +167,7 @@ public final class MenuConsole {
         }
     }
 
+    // Lista e lê do console a categoria compatível com o tipo informado.
     private Categoria selecionarCategoria(TipoCategoria tipo) {
         List<Categoria> categorias = Arrays.stream(Categoria.values())
                 .filter(categoria -> categoria.getTipo() == tipo)
@@ -176,6 +187,7 @@ public final class MenuConsole {
         }
     }
 
+    // Lê e valida um valor monetário digitado pelo usuário, repetindo até ser válido.
     private BigDecimal lerValor(String prompt) {
         while (true) {
             String texto = lerLinha(prompt).trim();
@@ -191,6 +203,7 @@ public final class MenuConsole {
         }
     }
 
+    // Lê e valida uma data digitada pelo usuário, repetindo até ser válida.
     private LocalDate lerData(String prompt) {
         while (true) {
             try {
@@ -201,6 +214,7 @@ public final class MenuConsole {
         }
     }
 
+    // Lê e valida um número inteiro digitado pelo usuário, repetindo até ser válido.
     private int lerInteiro(String prompt) {
         while (true) {
             try {
@@ -211,6 +225,7 @@ public final class MenuConsole {
         }
     }
 
+    // Lê e valida um número long digitado pelo usuário, repetindo até ser válido.
     private long lerLong(String prompt) {
         while (true) {
             try {
@@ -221,6 +236,7 @@ public final class MenuConsole {
         }
     }
 
+    // Lê uma linha do console, lançando exceção se a entrada tiver terminado.
     private String lerLinha(String prompt) {
         System.out.print(prompt);
         if (!entrada.hasNextLine()) {
@@ -229,6 +245,7 @@ public final class MenuConsole {
         return entrada.nextLine();
     }
 
+    // Executa uma operação do menu, exibindo a mensagem de erro se a conta recusar a operação.
     private void executarComTratamento(Operacao operacao) {
         try {
             operacao.executar();
