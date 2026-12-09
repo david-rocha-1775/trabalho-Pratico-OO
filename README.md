@@ -8,7 +8,7 @@ No Windows, a partir da raiz do projeto:
 
 ```powershell
 New-Item -ItemType Directory -Force out
-javac -d out (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object FullName)
+javac -encoding UTF-8 -d out (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object FullName)
 java -cp out controlegastos.app.Main
 ```
 
