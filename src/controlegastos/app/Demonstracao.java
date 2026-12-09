@@ -112,34 +112,48 @@ public final class Demonstracao {
     private static void executarExcecoes(Scanner entrada, Conta conta) {
         System.out.println("=== SITUAÇÕES DE EXCEÇÃO (E1 a E7) ===");
 
-        esperarExcecao(entrada, conta, "E1", SaldoInsuficienteException.class, () ->
+        esperarExcecao(entrada, conta, "E1",
+                "inserir despesa de R$ 5.000,00, maior que o saldo disponível",
+                SaldoInsuficienteException.class, () ->
                 conta.inserir(new Despesa(
                         "Concessionária Veloz", "Despesa acima do saldo", new BigDecimal("5000.00"),
                         LocalDate.of(2026, 10, 6), Categoria.TRANSPORTE)));
 
-        esperarExcecao(entrada, conta, "E2", ValorInvalidoException.class, () ->
+        esperarExcecao(entrada, conta, "E2",
+                "inserir despesa com valor negativo de R$ -50,00",
+                ValorInvalidoException.class, () ->
                 conta.inserir(new Despesa(
                         "Padaria Pão Quente", "Valor negativo", new BigDecimal("-50.00"),
                         LocalDate.of(2026, 10, 6), Categoria.ALIMENTACAO)));
 
-        esperarExcecao(entrada, conta, "E3", NomeInvalidoOuNuloException.class, () ->
+        esperarExcecao(entrada, conta, "E3",
+                "inserir despesa com nome vazio",
+                NomeInvalidoOuNuloException.class, () ->
                 conta.inserir(new Despesa(
                         "", "Compra", new BigDecimal("20.00"),
                         LocalDate.of(2026, 10, 6), Categoria.ALIMENTACAO)));
 
-        esperarExcecao(entrada, conta, "E4", CategoriaNaoDefinidaException.class, () ->
+        esperarExcecao(entrada, conta, "E4",
+                "inserir despesa sem categoria",
+                CategoriaNaoDefinidaException.class, () ->
                 conta.inserir(new Despesa(
                         "Farmácia Vida", "Medicamentos", new BigDecimal("40.00"),
                         LocalDate.of(2026, 10, 6), null)));
 
-        esperarExcecao(entrada, conta, "E5", CategoriaNaoDefinidaException.class, () ->
+        esperarExcecao(entrada, conta, "E5",
+                "inserir receita usando a categoria de despesa Luz",
+                CategoriaNaoDefinidaException.class, () ->
                 conta.inserir(new Receita(
                         "Empresa Alfa Ltda.", "Categoria incompatível", new BigDecimal("40.00"),
                         LocalDate.of(2026, 10, 6), Categoria.LUZ)));
 
-        esperarExcecao(entrada, conta, "E6", SaldoInsuficienteException.class, () -> conta.remover(1));
+        esperarExcecao(entrada, conta, "E6",
+                "remover a receita de R$ 3.500,00, o que deixaria o saldo negativo",
+                SaldoInsuficienteException.class, () -> conta.remover(1));
 
-        esperarExcecao(entrada, conta, "E7", SaldoInsuficienteException.class, () ->
+        esperarExcecao(entrada, conta, "E7",
+                "atualizar a despesa de R$ 180,50 para R$ 9.000,00, deixando o saldo negativo",
+                SaldoInsuficienteException.class, () ->
                 conta.atualizar(2, new Despesa(
                         "Companhia de Energia", "Atualização acima do saldo", new BigDecimal("9000.00"),
                         LocalDate.of(2026, 10, 2), Categoria.LUZ)));
@@ -149,9 +163,11 @@ public final class Demonstracao {
             Scanner entrada,
             Conta conta,
             String caso,
+            String descricao,
             Class<? extends ControleGastosException> excecaoEsperada,
             Operacao operacao) {
-        pausar(entrada, "Executar " + caso + " e conferir a exceção esperada.");
+        pausar(entrada, caso + ": " + descricao + ". Exceção esperada: "
+                + excecaoEsperada.getSimpleName() + ".");
         BigDecimal saldoAnterior = conta.getSaldo();
         List<Transacao> transacoesAnteriores = conta.listarTransacoes();
 
